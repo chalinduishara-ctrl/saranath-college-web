@@ -9,7 +9,7 @@ const PHOTO = {
   sportsGroundCollege: C + 'WhatsApp_Image_2026-11-26_at_15.42.31__2__8ebafb11.jpeg',
   mainHall: C + 'WhatsApp_Image_2026-11-26_at_15.42.29_efbd1587.jpeg',
   visionMissionTree: C + 'WhatsApp_Image_2026-11-26_at_15.42.31__1__60d025be.jpeg',
-  facultyOfTech: C + 'image_d42eb734.png',
+  facultyOfTech: C + 'image_d42eb734.webp',
   corridorPalm: C + 'WhatsApp_Image_2026-11-26_at_15.42.31_4221fa26.jpeg',
   corridorWhite: C + 'WhatsApp_Image_2026-11-26_at_15.42.32_62a87b41.jpeg',
   corridorGajaba: C + 'WhatsApp_Image_2026-11-26_at_15.42.33_58e7d245.jpeg',
@@ -24,10 +24,19 @@ const PHOTO = {
   treeSunbeamsBench: C + 'IMG_9792_2e7d1393.jpg',
   fieldLowAngle: C + 'IMG_9806_74bf653a.jpg',
   fieldGrassTree: C + 'IMG_9801_0d204b66.jpg',
-  principalPhoto: C + 'image_9f80d91f.png',
-  sportsMeetCeremony: C + 'image_027b5e35.png',
-  sportsMeetTrack: C + 'image_f019b2b9.png',
-  scienceSection: C + 'image_5d16824c.png',
+  principalPhoto: C + 'image_9f80d91f.webp',
+  sportsMeetCeremony: C + 'image_027b5e35.webp',
+  sportsMeetTrack: C + 'image_f019b2b9.webp',
+  scienceSection: C + 'image_5d16824c.webp',
+  dramaSociety: C + 'image_bdd2d871.webp',
+  athleticsRace: C + 'image_7a0df983.webp',
+  environmentClub: C + 'image_5f5f1a91.webp',
+  prefectBoard: C + 'image_25966458.webp',
+  volleyballTeam: C + 'image_a7338d63.webp',
+  danceSociety: C + 'image_e9594611.webp',
+  musicSociety: C + 'image_ca7bfe63.webp',
+  cricketTeam: C + 'image_93d56999.webp',
+  mediaUnit: C + 'image_33c1435b.webp',
 }
 
 export function seedDatabase(): void {
@@ -64,7 +73,7 @@ export function seedDatabase(): void {
   }
 
   store.principalSettings = {
-    name: 'Mr. R.M.C. Randeniya',
+    name: 'R.M.C. Randeni',
     title: 'Principal, Saranath College',
     photo: PHOTO.principalPhoto,
     quote: 'Every great institution is built by those who came before us. Ours began with thirty students and a vision.',
@@ -85,7 +94,7 @@ export function seedDatabase(): void {
     ['1951', 'July 7', 'A New Chapter', 'The Central College was relocated to Meegahakotuwa, and the Sinhala, English and Tamil mixed school continued here as before.'],
     ['1977', '', 'Leadership', 'Mr. H.M. Dayananda Herath served as Principal of the College.'],
     ['2017', '', 'Academic Excellence', '124 students gained admission to state universities, a landmark result for the College.'],
-    ['2021', 'June 14', 'A New Era of Development', 'Mr. R.M.C. Randeniya assumed duties as Principal for the second time, leading major academic and infrastructure development.'],
+    ['2021', 'June 14', 'A New Era of Development', 'Mr. R.M.C. Randeni assumed duties as Principal for the second time, leading major academic and infrastructure development.'],
     ['Today', '', 'On the World Stage', 'Saranath students continue to win international honours in sports and co-curricular activities.'],
   ]
   timeline.forEach(([year, date_note, title, description], position) => {
@@ -212,19 +221,16 @@ export function seedDatabase(): void {
   })
 
   const clubs: [string, 'club' | 'sport', string, string, string][] = [
-    ['Media Unit', 'club', 'Media', 'Tell the stories behind school life through photography, video, writing and announcements.', PHOTO.muralWorldMap],
-    ['School Prefect Board', 'club', 'Leadership', 'Support students and teachers while helping school activities run with care and responsibility.', PHOTO.heroSunset],
-    ['Drama Society', 'club', 'Arts', 'Explore theatre, performance and storytelling through creative projects and productions.', M + 'music-performance.webp'],
-    ['Music Society', 'club', 'Arts', 'Make music, practise together and bring creative energy to school celebrations.', PHOTO.mainHall],
-    ['Dance Society', 'club', 'Arts', 'Celebrate movement, creative expression and cultural traditions through dance.', M + 'music-performance.webp'],
-    ['Science & ICT Society', 'club', 'Learning', 'Ask questions, experiment with ideas and develop practical technology skills.', PHOTO.facultyOfTech],
+    ['Media Unit', 'club', 'Media', 'Tell the stories behind school life through photography, video, writing and announcements.', PHOTO.mediaUnit],
+    ['School Prefect Board', 'club', 'Leadership', 'Support students and teachers while helping school activities run with care and responsibility.', PHOTO.prefectBoard],
+    ['Drama Society', 'club', 'Arts', 'Explore theatre, performance and storytelling through creative projects and productions.', PHOTO.dramaSociety],
+    ['Music Society', 'club', 'Arts', 'Make music, practise together and bring creative energy to school celebrations.', PHOTO.musicSociety],
+    ['Dance Society', 'club', 'Arts', 'Celebrate movement, creative expression and cultural traditions through dance.', PHOTO.danceSociety],
     ['Literary & Debate Society', 'club', 'Learning', 'Share ideas and build confidence in reading, writing and public speaking.', PHOTO.corridorWhite],
-    ['Environment & Community Service', 'club', 'Service', 'Contribute to projects that care for the school environment and the wider community.', PHOTO.groundsTreeCourtyard],
-    ['Art & Craft Society', 'club', 'Arts', 'Experiment with visual art, design and hands-on creative projects.', PHOTO.muralSriLanka],
-    ['Athletics', 'sport', 'Track & Field', 'Sprints, distance, jumps and throws, with training for zonal, provincial and national meets.', PHOTO.sportsGroundCollege],
-    ['Cricket', 'sport', 'Team sport', 'Under-13 to Under-19 squads competing in inter-school tournaments.', PHOTO.groundsStudents],
-    ['Volleyball', 'sport', 'Team sport', 'Boys and girls teams building teamwork, fitness and competitive spirit.', M + 'student-sports.webp'],
-    ['Badminton', 'sport', 'Racket sport', 'Indoor training and provincial-level competition.', M + 'student-sports.webp'],
+    ['Environment & Community Service', 'club', 'Service', 'Contribute to projects that care for the school environment and the wider community.', PHOTO.environmentClub],
+    ['Athletics', 'sport', 'Track & Field', 'Sprints, distance, jumps and throws, with training for zonal, provincial and national meets.', PHOTO.athleticsRace],
+    ['Cricket', 'sport', 'Team sport', 'Under-13 to Under-20 squads competing in provincial and all-island tournaments.', PHOTO.cricketTeam],
+    ['Volleyball', 'sport', 'Team sport', 'Boys and girls teams building teamwork, fitness and competitive spirit.', PHOTO.volleyballTeam],
   ]
   clubs.forEach(([name, kind, category, description, image], position) => {
     store.clubs.push({

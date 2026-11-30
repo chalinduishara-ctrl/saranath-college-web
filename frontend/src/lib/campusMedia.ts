@@ -3,7 +3,7 @@ export const CAMPUS_PHOTOS = {
   sportsGroundCollege: '/assets/aistudio/WhatsApp_Image_2026-11-26_at_15.42.31__2__8ebafb11.jpeg',
   mainHall: '/assets/aistudio/WhatsApp_Image_2026-11-26_at_15.42.29_efbd1587.jpeg',
   visionMissionTree: '/assets/aistudio/WhatsApp_Image_2026-11-26_at_15.42.31__1__60d025be.jpeg',
-  facultyOfTech: '/assets/aistudio/image_d42eb734.png',
+  facultyOfTech: '/assets/aistudio/image_d42eb734.webp',
   corridorPalm: '/assets/aistudio/WhatsApp_Image_2026-11-26_at_15.42.31_4221fa26.jpeg',
   corridorWhite: '/assets/aistudio/WhatsApp_Image_2026-11-26_at_15.42.32_62a87b41.jpeg',
   corridorGajaba: '/assets/aistudio/WhatsApp_Image_2026-11-26_at_15.42.33_58e7d245.jpeg',
@@ -18,7 +18,16 @@ export const CAMPUS_PHOTOS = {
   treeSunbeamsBench: '/assets/aistudio/IMG_9792_2e7d1393.jpg',
   fieldLowAngle: '/assets/aistudio/IMG_9806_74bf653a.jpg',
   fieldGrassTree: '/assets/aistudio/IMG_9801_0d204b66.jpg',
-  scienceSection: '/assets/aistudio/image_5d16824c.png',
+  scienceSection: '/assets/aistudio/image_5d16824c.webp',
+  dramaSociety: '/assets/aistudio/image_bdd2d871.webp',
+  athleticsRace: '/assets/aistudio/image_7a0df983.webp',
+  environmentClub: '/assets/aistudio/image_5f5f1a91.webp',
+  prefectBoard: '/assets/aistudio/image_25966458.webp',
+  volleyballTeam: '/assets/aistudio/image_a7338d63.webp',
+  danceSociety: '/assets/aistudio/image_e9594611.webp',
+  musicSociety: '/assets/aistudio/image_ca7bfe63.webp',
+  cricketTeam: '/assets/aistudio/image_93d56999.webp',
+  mediaUnit: '/assets/aistudio/image_33c1435b.webp',
 } as const
 
 export interface CampusLandmark {

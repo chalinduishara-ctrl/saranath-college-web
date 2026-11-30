@@ -60,6 +60,9 @@ export default function Home() {
         <motion.div style={{ y: bgY }} className="absolute inset-0">
           <motion.img
             src={heroImage} alt="Saranath College campus walkway at sunset"
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
             className="h-full w-full object-cover object-[center_36%]"
             initial={{ scale: 1.09 }}
             animate={{ scale: heroReady ? 1.0 : 1.09 }}
@@ -70,12 +73,12 @@ export default function Home() {
         <div className="pointer-events-none absolute -left-1/4 top-0 h-full w-1/2 animate-beam bg-gradient-to-r from-transparent via-gold-300/15 to-transparent blur-3xl" />
         <img src={school?.logo || '/media/seed/crest-transparent.webp'} alt="" className="pointer-events-none absolute -right-24 bottom-0 hidden h-[80%] w-auto opacity-[0.06] lg:block" />
 
-        <motion.div style={{ opacity: fade }} className="wrap relative pt-10 pb-16 text-white sm:pt-16">
+        <motion.div style={{ opacity: fade }} className="wrap relative pt-16 pb-28 text-white sm:pt-16 sm:pb-16">
           <motion.div initial="hidden" animate={heroReady ? 'show' : 'hidden'} transition={{ staggerChildren: 0.13, delayChildren: 0.24 }}>
             <div className="overflow-hidden"><motion.div variants={rise} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="font-serif text-xl italic text-gold-300 sm:text-3xl">Welcome to</motion.div></div>
-            <div className="overflow-hidden pb-2"><motion.h1 variants={rise} transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }} className="font-serif text-[clamp(2.75rem,11vw,8.25rem)] font-semibold leading-[0.96] tracking-tight">{school?.name || 'Saranath College'}</motion.h1></div>
+            <div className="overflow-hidden pb-2"><motion.h1 variants={rise} transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }} className="font-serif text-[clamp(2.4rem,9.5vw,8.25rem)] font-semibold leading-[0.96] tracking-tight">{school?.name || 'Saranath College'}</motion.h1></div>
             <div className="overflow-hidden"><motion.div variants={rise} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="mt-3 text-[11px] font-semibold tracking-[0.24em] text-white/85 sm:mt-4 sm:text-sm sm:tracking-[0.4em]">{(school?.location || 'Kuliyapitiya').toUpperCase()} · SINCE {founded}</motion.div></div>
-            <motion.div variants={{ hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0 } }} transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }} className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap">
+            <motion.div variants={{ hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0 } }} transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }} className="mt-7 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap">
               <Link to="/about" className="btn-gold w-full sm:w-auto">Discover our story <ArrowRight className="h-4 w-4" /></Link>
               <Link to="/events" className="btn-ghost w-full sm:w-auto">Upcoming events</Link>
             </motion.div>
@@ -87,7 +90,7 @@ export default function Home() {
           initial={{ opacity: 0 }}
           animate={{ opacity: heroReady ? 1 : 0 }}
           transition={{ delay: 0.55, duration: 0.6 }}
-          className="absolute bottom-20 left-1/2 flex -translate-x-1/2 flex-col items-center gap-1.5 text-[0.65rem] font-bold tracking-[0.3em] text-white/75 lg:bottom-8"
+          className="absolute bottom-[4.5rem] left-1/2 flex -translate-x-1/2 flex-col items-center gap-1.5 text-[0.65rem] font-bold tracking-[0.3em] text-white/75 sm:bottom-20 lg:bottom-8"
         >
           SCROLL <ChevronDown className="h-4 w-4 animate-bounce" />
         </motion.a>
@@ -250,8 +253,8 @@ export default function Home() {
               } ${g.size === 'wide' ? 'col-span-2' : ''}`}
             >
               <Img src={g.image} alt={g.alt} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-              <div className="absolute inset-0 flex items-end bg-gradient-to-t from-navy-950/80 via-transparent p-3.5 opacity-100 transition sm:p-4 sm:opacity-0 sm:group-hover:opacity-100">
-                <span className="text-xs font-semibold text-white sm:text-sm">{g.caption}</span>
+              <div className="absolute inset-0 flex items-end bg-gradient-to-t from-navy-950/75 via-transparent p-2.5 opacity-100 transition sm:p-4 sm:opacity-0 sm:group-hover:opacity-100">
+                <span className="line-clamp-1 text-[11px] font-semibold text-white sm:line-clamp-2 sm:text-sm">{g.caption}</span>
               </div>
             </Reveal>
           ))}

@@ -33,9 +33,9 @@ export default function StudentLife() {
               </button>
             ))}
           </div>
-          <div className="-mx-4 mb-8 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:mb-10 sm:flex-wrap sm:px-0">
+          <div className="mb-8 flex flex-wrap gap-2 sm:mb-10">
             {cats.map((c) => (
-              <button key={c} onClick={() => setCat(c)} className={`min-h-[40px] shrink-0 rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap transition ${cat === c ? 'bg-gold-500 text-navy-900' : 'bg-white text-muted ring-1 ring-line hover:text-navy-900'}`}>{c === 'all' ? 'All' : c}</button>
+              <button key={c} onClick={() => setCat(c)} className={`min-h-[40px] rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap transition ${cat === c ? 'bg-gold-500 text-navy-900' : 'bg-white text-muted ring-1 ring-line hover:text-navy-900'}`}>{c === 'all' ? 'All' : c}</button>
             ))}
           </div>
           <motion.div layout className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
@@ -47,8 +47,30 @@ export default function StudentLife() {
                   initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.25 }}
                   className="group overflow-hidden rounded-2xl bg-white text-left ring-1 ring-line transition hover:-translate-y-1 hover:shadow-[0_24px_48px_-28px_rgba(6,23,61,.35)]"
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden">
-                    <Img src={c.image} alt={c.name} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                  <div className="relative aspect-[16/10] overflow-hidden bg-navy-950">
+                    {c.image === CAMPUS_PHOTOS.dramaSociety ||
+                    c.image === CAMPUS_PHOTOS.volleyballTeam ||
+                    c.image === CAMPUS_PHOTOS.cricketTeam ||
+                    c.image === CAMPUS_PHOTOS.mediaUnit ? (
+                      <>
+                        <img src={c.image} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-xl" />
+                        <Img src={c.image} alt={c.name} className="relative z-10 mx-auto h-full w-full object-contain transition duration-700 group-hover:scale-105" />
+                      </>
+                    ) : (
+                      <Img
+                        src={c.image}
+                        alt={c.name}
+                        className={`h-full w-full object-cover transition duration-700 group-hover:scale-105 ${
+                          c.image === CAMPUS_PHOTOS.athleticsRace ||
+                          c.image === CAMPUS_PHOTOS.danceSociety ||
+                          c.image === CAMPUS_PHOTOS.musicSociety
+                            ? 'object-bottom'
+                            : c.image === CAMPUS_PHOTOS.prefectBoard
+                              ? 'object-top'
+                              : 'object-center'
+                        }`}
+                      />
+                    )}
                   </div>
                   <div className="p-5 sm:p-6">
                     <div className="text-xs font-semibold uppercase tracking-wider text-gold-600">
@@ -74,10 +96,31 @@ export default function StudentLife() {
               initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 60, opacity: 0 }} transition={{ type: 'spring', stiffness: 340, damping: 32 }}
               className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-t-3xl bg-white pb-safe sm:rounded-3xl"
             >
-              <div className="relative">
-                <div className="pointer-events-none absolute left-1/2 top-2.5 z-10 h-1.5 w-10 -translate-x-1/2 rounded-full bg-white/70 sm:hidden" />
-                <Img src={open.image} alt={open.name} className="aspect-[16/9] w-full object-cover" />
-                <button onClick={() => setOpen(null)} className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-white/95 text-navy-900 shadow" aria-label="Close"><X className="h-5 w-5" /></button>
+              <div className="relative overflow-hidden bg-navy-950">
+                <div className="pointer-events-none absolute left-1/2 top-2.5 z-20 h-1.5 w-10 -translate-x-1/2 rounded-full bg-white/70 sm:hidden" />
+                {open.image === CAMPUS_PHOTOS.dramaSociety ||
+                open.image === CAMPUS_PHOTOS.volleyballTeam ||
+                open.image === CAMPUS_PHOTOS.mediaUnit ? (
+                  <div className="relative aspect-[4/3] w-full overflow-hidden">
+                    <img src={open.image} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-xl" />
+                    <Img src={open.image} alt={open.name} className="relative z-10 h-full w-full object-contain" />
+                  </div>
+                ) : (
+                  <Img
+                    src={open.image}
+                    alt={open.name}
+                    className={`${
+                      open.image === CAMPUS_PHOTOS.environmentClub
+                        ? 'aspect-[16/9]'
+                        : open.image === CAMPUS_PHOTOS.prefectBoard ||
+                            open.image === CAMPUS_PHOTOS.danceSociety ||
+                            open.image === CAMPUS_PHOTOS.musicSociety
+                          ? 'aspect-[3/2]'
+                          : 'aspect-[4/3]'
+                    } w-full object-cover`}
+                  />
+                )}
+                <button onClick={() => setOpen(null)} className="absolute right-4 top-4 z-20 grid h-11 w-11 place-items-center rounded-full bg-white/95 text-navy-900 shadow" aria-label="Close"><X className="h-5 w-5" /></button>
               </div>
               <div className="p-6 pb-8 sm:p-7">
                 <div className="eyebrow">{open.kind === 'sport' ? 'Sport' : 'Club'}{open.category ? ` · ${open.category}` : ''}</div>

@@ -45,9 +45,10 @@ async function startServer() {
     res.status(404).json({ detail: 'Not found' })
   })
 
-  app.use('/assets', express.static(path.resolve(__dirname, 'public/assets')))
-  app.use('/media', express.static(path.resolve(__dirname, 'media')))
-  app.use('/uploads', express.static(UPLOAD_DIR))
+  const staticOpts = { maxAge: isProduction ? '7d' : '1h', etag: true }
+  app.use('/assets', express.static(path.resolve(__dirname, 'public/assets'), staticOpts))
+  app.use('/media', express.static(path.resolve(__dirname, 'media'), staticOpts))
+  app.use('/uploads', express.static(UPLOAD_DIR, staticOpts))
 
   app.get('/robots.txt', (_req, res) => {
     res.type('text/plain').send('User-agent: *\nDisallow: /admin\nDisallow: /api/\n')

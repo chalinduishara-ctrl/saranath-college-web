@@ -19,6 +19,7 @@ export default function Academics() {
   const [showStreams, setShowStreams] = useState(() => alParam === 'open' || streamParam !== null)
   const [active, setActive] = useState(initialStream)
   const streamsRef = useRef<HTMLDivElement>(null)
+  const detailRef = useRef<HTMLDivElement>(null)
 
   const streams = data?.streams ?? []
   const s = streams[active] ?? streams[0]
@@ -127,8 +128,8 @@ export default function Academics() {
                   </button>
                 </div>
 
-                <div className="space-y-8">
-                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" role="tablist" aria-label="A/L streams">
+                <div className="space-y-6 sm:space-y-8">
+                  <div className="grid gap-2.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4" role="tablist" aria-label="A/L streams">
                     {streams.map((st, i) => {
                       const isActive = i === active
                       return (
@@ -136,39 +137,47 @@ export default function Academics() {
                           key={st.id}
                           role="tab"
                           aria-selected={isActive}
-                          onClick={() => setActive(i)}
-                          className={`group relative flex flex-col overflow-hidden rounded-2xl text-left transition duration-300 ${
+                          onClick={() => {
+                            setActive(i)
+                            if (window.innerWidth < 640) {
+                              setTimeout(() => detailRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 140)
+                            }
+                          }}
+                          className={`group relative flex flex-row items-center gap-3 overflow-hidden rounded-2xl p-2.5 text-left transition duration-300 sm:flex-col sm:items-stretch sm:gap-0 sm:p-0 ${
                             isActive
                               ? 'bg-navy-900 text-white ring-2 ring-gold-500 shadow-[0_18px_36px_-18px_rgba(6,23,61,.45)]'
                               : 'border border-line bg-paper text-navy-900 hover:-translate-y-0.5 hover:border-navy-900/25 hover:bg-white hover:shadow-md'
                           }`}
                         >
-                          <div className="relative aspect-[16/10] w-full overflow-hidden bg-navy-950">
+                          <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-xl bg-navy-950 sm:aspect-[16/10] sm:h-auto sm:w-full sm:rounded-none">
                             <Img
                               src={st.image}
                               alt={st.name}
                               className="h-full w-full object-cover object-center transition duration-500 group-hover:scale-105"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-950/20 to-transparent" />
+                            <div className="hidden sm:block absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-950/20 to-transparent" />
                             <span
-                              className={`absolute left-3.5 top-3 font-serif text-xl font-bold tabular-nums sm:text-2xl ${
+                              className={`hidden sm:inline absolute left-3.5 top-3 font-serif text-xl font-bold tabular-nums sm:text-2xl ${
                                 isActive ? 'text-gold-400' : 'text-white/85'
                               }`}
                             >
                               {String(i + 1).padStart(2, '0')}
                             </span>
-                            <span className="absolute bottom-2.5 left-3.5 right-3.5 truncate text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-300">
+                            <span className="hidden sm:inline absolute bottom-2.5 left-3.5 right-3.5 truncate text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-300">
                               {st.category}
                             </span>
                           </div>
-                          <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
+                          <div className="flex min-w-0 flex-1 flex-col justify-between sm:p-5">
                             <div>
-                              <h3 className="font-serif text-xl font-semibold leading-snug sm:text-2xl">{st.name}</h3>
-                              <p className={`mt-1.5 line-clamp-2 text-xs leading-5 ${isActive ? 'text-white/75' : 'text-muted'}`}>
+                              <div className={`text-[10px] font-semibold uppercase tracking-[0.16em] sm:hidden ${isActive ? 'text-gold-300' : 'text-gold-600'}`}>
+                                {String(i + 1).padStart(2, '0')} · {st.category}
+                              </div>
+                              <h3 className="truncate font-serif text-lg font-semibold leading-snug sm:whitespace-normal sm:text-2xl">{st.name}</h3>
+                              <p className={`mt-0.5 line-clamp-1 text-xs leading-5 sm:mt-1.5 sm:line-clamp-2 ${isActive ? 'text-white/75' : 'text-muted'}`}>
                                 {st.focus || st.description}
                               </p>
                             </div>
-                            <div className={`mt-3 border-t pt-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] tabular-nums ${isActive ? 'border-white/15 text-gold-300' : 'border-line text-navy-900/65'}`}>
+                            <div className={`mt-1 text-[11px] font-semibold uppercase tracking-[0.14em] tabular-nums sm:mt-3 sm:border-t sm:pt-2.5 ${isActive ? 'sm:border-white/15 text-gold-300' : 'sm:border-line text-navy-900/65'}`}>
                               {st.subjects.length} subjects
                             </div>
                           </div>
@@ -177,17 +186,18 @@ export default function Academics() {
                     })}
                   </div>
 
+                  <div ref={detailRef} className="scroll-mt-20">
                   <AnimatePresence mode="wait">
                     <motion.div key={s.id} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.28 }} className="card overflow-hidden">
                       <div className="grid bg-navy-950 text-white md:grid-cols-[1.05fr_0.95fr]">
                         <div className="relative aspect-[4/3] overflow-hidden bg-navy-950 md:aspect-auto md:min-h-[340px]">
                           {s.image === CAMPUS_PHOTOS.mainHall || s.image === CAMPUS_PHOTOS.scienceSection ? (
-                            <Img src={s.image} alt={s.name} className="h-full w-full object-cover object-center" />
+                            <Img src={s.image} alt={s.name} loading="eager" className="h-full w-full object-cover object-center" />
                           ) : (
                             <>
-                              <img src={s.image} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-2xl" />
+                              <img src={s.image} alt="" aria-hidden="true" loading="eager" decoding="async" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-xl" />
                               <div className="absolute inset-0 bg-navy-950/30" />
-                              <Img src={s.image} alt={s.name} className="relative z-10 mx-auto h-full w-auto object-contain" />
+                              <Img src={s.image} alt={s.name} loading="eager" className="relative z-10 mx-auto h-full w-auto object-contain" />
                             </>
                           )}
                           <div className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-navy-950/50 via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:to-navy-950/40" />
@@ -226,6 +236,7 @@ export default function Academics() {
                       </div>
                     </motion.div>
                   </AnimatePresence>
+                  </div>
                 </div>
               </motion.div>
             )}

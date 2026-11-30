@@ -121,6 +121,8 @@ export default function IntroMotto({
               <img
                 src={logo}
                 alt=""
+                loading="eager"
+                decoding="async"
                 className="relative h-24 w-auto drop-shadow-[0_14px_30px_rgba(0,0,0,0.65)] sm:h-32"
               />
             </motion.div>
@@ -176,7 +178,7 @@ export default function IntroMotto({
               e.stopPropagation()
               finish()
             }}
-            className="absolute bottom-7 right-6 z-20 min-h-[44px] whitespace-nowrap rounded-full border border-white/20 px-5 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.25em] text-white/75 transition hover:border-gold-300/60 hover:bg-white/10 hover:text-white sm:bottom-10 sm:right-10"
+            className="absolute bottom-[calc(2.5rem+env(safe-area-inset-bottom,0px))] right-5 z-20 min-h-[44px] whitespace-nowrap rounded-full border border-white/20 px-5 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.25em] text-white/80 transition hover:border-gold-300/60 hover:bg-white/10 hover:text-white sm:bottom-10 sm:right-10"
           >
             Skip
           </motion.button>

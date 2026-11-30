@@ -37,9 +37,9 @@ export default function Gallery() {
       <section className="bg-paper py-12 sm:py-16">
         <div className="wrap">
           <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="-mx-4 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:flex-wrap sm:px-0">
+            <div className="flex flex-wrap gap-2">
               {FILTERS.map(([v, l]) => (
-                <button key={v} onClick={() => setF(v)} className={`min-h-[40px] shrink-0 rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap transition ${f === v ? 'bg-navy-900 text-white' : 'bg-white text-muted ring-1 ring-line hover:text-navy-900'}`}>{l}</button>
+                <button key={v} onClick={() => setF(v)} className={`min-h-[40px] rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap transition ${f === v ? 'bg-navy-900 text-white' : 'bg-white text-muted ring-1 ring-line hover:text-navy-900'}`}>{l}</button>
               ))}
             </div>
             {data && (
@@ -57,8 +57,8 @@ export default function Gallery() {
                 className={`group relative overflow-hidden rounded-2xl ${p.size === 'tall' ? 'row-span-2' : ''} ${p.size === 'wide' ? 'col-span-2' : ''}`}
               >
                 <Img src={p.image} alt={p.alt} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-                <div className="absolute inset-0 flex items-end bg-gradient-to-t from-navy-950/75 via-transparent p-3.5 text-left opacity-100 transition sm:p-4 sm:opacity-0 sm:group-hover:opacity-100">
-                  <span className="text-xs font-semibold text-white sm:text-sm">{p.caption}</span>
+                <div className="absolute inset-0 flex items-end bg-gradient-to-t from-navy-950/75 via-transparent p-2.5 text-left opacity-100 transition sm:p-4 sm:opacity-0 sm:group-hover:opacity-100">
+                  <span className="line-clamp-2 text-[11px] font-semibold text-white sm:text-sm">{p.caption}</span>
                 </div>
               </motion.button>
             ))}
@@ -82,7 +82,7 @@ export default function Gallery() {
           >
             <button className="absolute right-4 top-4 z-10 grid h-11 w-11 place-items-center rounded-full bg-white/15 text-white hover:bg-white/25 sm:right-5 sm:top-5" onClick={() => setIdx(null)} aria-label="Close"><X /></button>
             <motion.figure key={cur.id} initial={{ scale: 0.94, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="max-w-5xl" onClick={(e) => e.stopPropagation()}>
-              <img src={cur.image} alt={cur.alt} className="mx-auto max-h-[70vh] w-auto rounded-xl object-contain sm:max-h-[78vh]" />
+              <img src={cur.image} alt={cur.alt} loading="eager" decoding="async" className="mx-auto max-h-[70vh] w-auto rounded-xl object-contain sm:max-h-[78vh]" />
               <figcaption className="mt-3 text-center">
                 <div className="text-sm text-white/90 sm:text-base">{cur.caption}</div>
                 <div className="mt-1 hidden items-center justify-center gap-2 text-xs uppercase tracking-[0.18em] text-white/55 tabular-nums sm:flex">

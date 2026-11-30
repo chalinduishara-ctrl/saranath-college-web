@@ -28,8 +28,8 @@ export default function Events() {
                 </button>
               ))}
             </div>
-            <div className="-mx-4 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:flex-wrap sm:px-0">
-              {cats.map((c) => <button key={c} onClick={() => setCat(c)} className={`min-h-[40px] shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold whitespace-nowrap transition ${cat === c ? 'bg-gold-500 text-navy-900' : 'bg-white text-muted ring-1 ring-line hover:text-navy-900'}`}>{c === 'all' ? 'All' : c}</button>)}
+            <div className="flex flex-wrap gap-2">
+              {cats.map((c) => <button key={c} onClick={() => setCat(c)} className={`min-h-[40px] rounded-full px-4 py-1.5 text-xs font-semibold whitespace-nowrap transition ${cat === c ? 'bg-gold-500 text-navy-900' : 'bg-white text-muted ring-1 ring-line hover:text-navy-900'}`}>{c === 'all' ? 'All' : c}</button>)}
             </div>
           </div>
           <div className="space-y-3.5 sm:space-y-4">

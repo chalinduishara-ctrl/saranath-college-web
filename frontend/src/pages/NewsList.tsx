@@ -20,12 +20,12 @@ export default function NewsList() {
       <section className="bg-paper py-12 sm:py-16">
         <div className="wrap">
           <div className="mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-center md:justify-between">
-            <div className="-mx-4 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-1 no-scrollbar md:mx-0 md:flex-wrap md:px-0">
+            <div className="flex flex-wrap gap-2">
               {cats.map((c) => (
                 <button
                   key={c}
                   onClick={() => setCat(c)}
-                  className={`min-h-[40px] shrink-0 rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap transition ${cat === c ? 'bg-navy-900 text-white' : 'bg-white text-muted ring-1 ring-line hover:text-navy-900'}`}
+                  className={`min-h-[40px] rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap transition ${cat === c ? 'bg-navy-900 text-white' : 'bg-white text-muted ring-1 ring-line hover:text-navy-900'}`}
                 >
                   {c === 'all' ? 'All news' : c}
                 </button>

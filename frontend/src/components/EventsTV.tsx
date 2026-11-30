@@ -30,7 +30,7 @@ export default function EventsTV({ upcoming, past }: { upcoming: SchoolEvent[]; 
     <div className="relative mx-auto max-w-5xl">
       <div className="rounded-3xl bg-gradient-to-b from-[#1b2333] to-[#0b0f18] p-2.5 shadow-[0_40px_80px_-30px_rgba(3,11,32,.7)] ring-1 ring-white/10 sm:rounded-[2rem] sm:p-4">
         <div
-          className="relative min-h-[420px] overflow-hidden rounded-2xl bg-navy-950 sm:aspect-[16/9] sm:min-h-0 sm:rounded-[1.4rem]"
+          className="relative min-h-[360px] overflow-hidden rounded-2xl bg-navy-950 sm:aspect-[16/9] sm:min-h-0 sm:rounded-[1.4rem]"
           onTouchStart={(e) => { touchStartX.current = e.touches[0]?.clientX ?? null }}
           onTouchEnd={(e) => {
             if (touchStartX.current === null) return
@@ -44,11 +44,13 @@ export default function EventsTV({ upcoming, past }: { upcoming: SchoolEvent[]; 
               <motion.div key={channel + ev.id} className="absolute inset-0 flex flex-col justify-end" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
                 <motion.img
                   src={ev.image || '/assets/aistudio/WhatsApp_Image_2026-11-26_at_15.42.32__1__31d9bd69.jpeg'} alt={ev.image_alt}
+                  loading="eager"
+                  decoding="async"
                   className="absolute inset-0 h-full w-full object-cover"
                   initial={{ scale: 1.12 }} animate={{ scale: 1 }} transition={{ duration: 7, ease: 'linear' }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/65 to-navy-950/20" />
-                <div className="relative z-10 p-5 pt-16 sm:p-10">
+                <div className="relative z-10 p-4 pt-14 sm:p-10">
                   <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-gold-300">
                     <span>{ev.category}</span>
                     {channel === 'upcoming' && daysUntil(ev.date) >= 0 && (
@@ -87,19 +89,19 @@ export default function EventsTV({ upcoming, past }: { upcoming: SchoolEvent[]; 
         </div>
 
         {/* remote */}
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 px-0.5 sm:mt-4 sm:px-1">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-0.5 sm:mt-4 sm:gap-3 sm:px-1">
           <div className="inline-flex rounded-full bg-white/5 p-1 ring-1 ring-white/10">
             {(['upcoming', 'past'] as const).map((c) => (
               <button
                 key={c}
                 onClick={() => setChannel(c)}
-                className={`min-h-[40px] rounded-full px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition sm:px-4 ${channel === c ? 'bg-gold-500 text-navy-900' : 'text-white/75 hover:text-white'}`}
+                className={`min-h-[40px] rounded-full px-3 py-2 text-[11px] font-semibold whitespace-nowrap transition sm:px-4 sm:text-xs ${channel === c ? 'bg-gold-500 text-navy-900' : 'text-white/75 hover:text-white'}`}
               >
                 {c === 'upcoming' ? `Upcoming (${upcoming.length})` : `Past (${past.length})`}
               </button>
             ))}
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <button onClick={() => go(-1)} className="grid h-11 w-11 place-items-center rounded-full bg-white/5 text-white ring-1 ring-white/10 transition hover:bg-white/10" aria-label="Previous event"><ChevronLeft className="h-4 w-4" /></button>
             <button onClick={() => setPlaying((p) => !p)} className="grid h-11 w-11 place-items-center rounded-full bg-white/5 text-white ring-1 ring-white/10 transition hover:bg-white/10" aria-label={playing ? 'Pause' : 'Play'}>{playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}</button>
             <button onClick={() => go(1)} className="grid h-11 w-11 place-items-center rounded-full bg-white/5 text-white ring-1 ring-white/10 transition hover:bg-white/10" aria-label="Next event"><ChevronRight className="h-4 w-4" /></button>
